@@ -25,3 +25,6 @@ chroma_store/
 
 # OS files
 .DS_Store
+
+.agents/skills/developing-with-streamlit
+.agents/
