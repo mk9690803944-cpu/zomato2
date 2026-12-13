@@ -1,0 +1,12 @@
+
+openai
+python-dotenv
+streamlit
+pandas
+numpy
+scikit-learn
+chromadb
+langchain
+langchain-openai
+pydantic
+pytest
