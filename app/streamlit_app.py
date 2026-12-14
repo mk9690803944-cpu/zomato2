@@ -42,9 +42,14 @@ for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
+# Customer order ID input
+order_id = st.text_input(
+    "Order ID (optional)",
+    placeholder="Example: ZOM1001"
+)
+
 # Customer input
 user_input = st.chat_input("How can I help you today?")
-
 if user_input:
 
     # Store customer message
@@ -59,7 +64,10 @@ if user_input:
     # Generate AI response
     with st.chat_message("assistant"):
         with st.spinner("AI is thinking..."):
-            response = chatbot_response(user_input)
+            response = chatbot_response(
+    user_input,
+    order_id=order_id.strip() or None
+)
             st.markdown(response)
 
     # Store AI response

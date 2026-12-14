@@ -28,3 +28,12 @@ chroma_store/
 
 .agents/skills/developing-with-streamlit
 .agents/
+
+# SQLite database
+*.db
+*.sqlite
+*.sqlite3
+
+# Test coverage
+htmlcov/
+.coverage
