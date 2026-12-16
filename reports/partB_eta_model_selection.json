@@ -1,0 +1,8 @@
+{
+    "selection_rule": "Lowest validation RMSE",
+    "selected_model": "Lasso",
+    "selected_validation_rmse": 5.407598741052883,
+    "selected_validation_mae": 4.065235264427234,
+    "selected_validation_r2": 0.8571587269174867,
+    "test_set_used_for_selection": false
+}

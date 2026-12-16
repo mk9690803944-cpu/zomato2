@@ -1,0 +1,16 @@
+{
+    "selected_model": "Lasso",
+    "selection_rule": "Lowest validation RMSE",
+    "validation_rmse": 5.407598741052883,
+    "test_rows": 2392,
+    "test_rmse": 5.580512827030586,
+    "test_mae": 4.146580982697896,
+    "test_r2": 0.8568405481102157,
+    "residual_mean": 0.006625370500088554,
+    "residual_std": 5.581675754309213,
+    "model_path": "models/eta_pipeline.joblib",
+    "model_size_mb": 0.0032558441162109375,
+    "model_sha256": "2efb4b558ad829f49dc530b3c3bdb09ddfef18f144830d1639f35c51d5b8dad2",
+    "training_data_sha256": "3a76b940aa5a9eda062c62529c16cb2c53ec9411260c0b351a5b5b0c9333e875",
+    "missing_distance_rows": 91
+}

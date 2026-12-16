@@ -1,0 +1,22 @@
+PART B ETA DESIGN MATRIX RANK CHECK
+
+Training rows: 9568
+Feature matrix columns: 31
+Feature matrix rank: 31
+
+Design matrix columns including intercept: 32
+Design matrix rank: 32
+
+Full rank: True
+
+Initial issue:
+The is_rain feature duplicated information already represented
+by the weather one-hot encoded features.
+
+Correction:
+Removed is_rain from NUMERIC_FEATURES.
+Retained is_rain in feature engineering because it is used
+to construct distance_rain_interaction.
+
+Final conclusion:
+The design matrix including the intercept has full column rank.

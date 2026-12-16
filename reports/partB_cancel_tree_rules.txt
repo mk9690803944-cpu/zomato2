@@ -1,0 +1,76 @@
+|--- numeric__distance_km <= 1.52
+|   |--- categorical__payment_mode_cod <= 0.50
+|   |   |--- numeric__order_value_inr <= 0.02
+|   |   |   |--- numeric__distance_km <= 0.27
+|   |   |   |   |--- categorical__weather_heavy_rain <= 0.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- categorical__weather_heavy_rain >  0.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- numeric__distance_km >  0.27
+|   |   |   |   |--- numeric__distance_km <= 0.28
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__distance_km >  0.28
+|   |   |   |   |   |--- class: 0
+|   |   |--- numeric__order_value_inr >  0.02
+|   |   |   |--- categorical__weather_heavy_rain <= 0.50
+|   |   |   |   |--- numeric__promo_used <= 0.44
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__promo_used >  0.44
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- categorical__weather_heavy_rain >  0.50
+|   |   |   |   |--- categorical__cuisine_Chinese <= 0.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- categorical__cuisine_Chinese >  0.50
+|   |   |   |   |   |--- class: 0
+|   |--- categorical__payment_mode_cod >  0.50
+|   |   |--- numeric__order_value_inr <= 0.05
+|   |   |   |--- numeric__avg_prep_min <= -2.23
+|   |   |   |   |--- class: 0
+|   |   |   |--- numeric__avg_prep_min >  -2.23
+|   |   |   |   |--- numeric__order_value_inr <= -0.10
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__order_value_inr >  -0.10
+|   |   |   |   |   |--- class: 0
+|   |   |--- numeric__order_value_inr >  0.05
+|   |   |   |--- numeric__order_value_inr <= 0.06
+|   |   |   |   |--- class: 1
+|   |   |   |--- numeric__order_value_inr >  0.06
+|   |   |   |   |--- numeric__distance_km <= 0.72
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__distance_km >  0.72
+|   |   |   |   |   |--- class: 0
+|--- numeric__distance_km >  1.52
+|   |--- categorical__weather_heavy_rain <= 0.50
+|   |   |--- numeric__order_value_inr <= -0.15
+|   |   |   |--- numeric__hour_cos <= -1.37
+|   |   |   |   |--- numeric__distance_km <= 2.29
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__distance_km >  2.29
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- numeric__hour_cos >  -1.37
+|   |   |   |   |--- numeric__order_value_inr <= -0.30
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__order_value_inr >  -0.30
+|   |   |   |   |   |--- class: 0
+|   |   |--- numeric__order_value_inr >  -0.15
+|   |   |   |--- categorical__payment_mode_cod <= 0.50
+|   |   |   |   |--- numeric__hour_sin <= -0.78
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__hour_sin >  -0.78
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- categorical__payment_mode_cod >  0.50
+|   |   |   |   |--- numeric__promo_used <= 0.44
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- numeric__promo_used >  0.44
+|   |   |   |   |   |--- class: 0
+|   |--- categorical__weather_heavy_rain >  0.50
+|   |   |--- numeric__rating <= -0.90
+|   |   |   |--- class: 0
+|   |   |--- numeric__rating >  -0.90
+|   |   |   |--- numeric__order_value_inr <= -0.19
+|   |   |   |   |--- class: 0
+|   |   |   |--- numeric__order_value_inr >  -0.19
+|   |   |   |   |--- numeric__hour_sin <= -0.04
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- numeric__hour_sin >  -0.04
+|   |   |   |   |   |--- class: 0

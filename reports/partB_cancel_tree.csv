@@ -1,0 +1,3 @@
+model,train_pr_auc,test_pr_auc,train_test_gap
+Unpruned Decision Tree,1.0,0.07282637198904394,0.927173628010956
+Pruned Decision Tree,0.24540185655576513,0.19361200096521744,0.05178985559054769

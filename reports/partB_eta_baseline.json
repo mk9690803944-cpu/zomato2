@@ -1,0 +1,8 @@
+{
+    "model": "Training Mean Baseline",
+    "training_rows": 9568,
+    "testing_rows": 2392,
+    "baseline_prediction_minutes": 53.91660744147157,
+    "test_mae_minutes": 11.361671228859297,
+    "test_rmse_minutes": 14.749624085190185
+}

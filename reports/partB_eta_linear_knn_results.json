@@ -1,0 +1,22 @@
+{
+    "linear_training_rmse": 5.405422921502044,
+    "best_knn_k": 13,
+    "best_knn_cv_rmse": 7.147537740932586,
+    "top_three_linear_coefficients": [
+        {
+            "feature": "numeric__distance_km",
+            "coefficient_minutes": 11.20843918957074,
+            "absolute_coefficient": 11.20843918957074
+        },
+        {
+            "feature": "categorical__weather_heavy_rain",
+            "coefficient_minutes": 4.973303411296277,
+            "absolute_coefficient": 4.973303411296277
+        },
+        {
+            "feature": "numeric__avg_prep_min",
+            "coefficient_minutes": 4.7845710291976005,
+            "absolute_coefficient": 4.7845710291976005
+        }
+    ]
+}

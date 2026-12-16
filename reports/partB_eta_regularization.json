@@ -1,0 +1,27 @@
+[
+    {
+        "model": "Ridge",
+        "best_params": {
+            "model__alpha": 10.0
+        },
+        "best_cv_rmse": 5.418969978164348,
+        "cv_rmse_std": 0.16839968052079482
+    },
+    {
+        "model": "Lasso",
+        "best_params": {
+            "model__alpha": 0.021544346900318832
+        },
+        "best_cv_rmse": 5.413118797935518,
+        "cv_rmse_std": 0.16821309882206767
+    },
+    {
+        "model": "ElasticNet",
+        "best_params": {
+            "model__alpha": 0.021544346900318832,
+            "model__l1_ratio": 0.8
+        },
+        "best_cv_rmse": 5.415727370936031,
+        "cv_rmse_std": 0.16840649847218647
+    }
+]
