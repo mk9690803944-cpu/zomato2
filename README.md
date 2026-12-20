@@ -1,94 +1,288 @@
-# Zomato Food Delivery Data Analysis and Machine Learning
+# Zomato2 — AI Food Delivery Platform
 
 ## Project Overview
 
-This project analyzes Zomato-style food delivery data to understand delivery performance, cancellations, restaurant operations, customer behavior, and factors affecting delivery time.
+Zomato2 is an AI-powered food delivery analytics and demonstration platform developed as a machine learning capstone project.
 
-## Dataset Files
+It combines data analysis, predictive modelling, customer intelligence, anomaly detection, restaurant recommendations, AI customer support and model deployment.
 
-The project uses three datasets:
+**Project status:** Parts A–E
 
-- `data/orders.csv` — Food delivery order records.
-- `data/restaurants.csv` — Restaurant information.
-- `data/customers.csv` — Customer information.
+> This is a local capstone demonstration using project datasets and trained models. Predictions are estimates, not live Zomato operational data.
 
-## Data Dictionary
+## Main Features
 
-### 1. Orders Dataset
+- ETA prediction using machine learning.
+- Order cancellation risk prediction.
+- Customer segmentation.
+- Anomaly detection.
+- Restaurant recommendations.
+- AI customer support using Groq and ChromaDB.
+- FastAPI prediction and support endpoints.
+- Streamlit intelligence dashboard.
+- Docker-based API deployment.
+- Model monitoring and drift detection.
+- Fairness, privacy and human oversight documentation.
 
-| Column | Description |
+## Technology Stack
+
+| Area | Technology |
 |---|---|
-| order_id | Unique order identifier |
-| customer_id | Customer identifier |
-| restaurant_id | Restaurant identifier |
-| order_ts | Date and time when the order was placed |
-| city | City where the order was placed |
-| items | Number of items in the order |
-| order_value_inr | Order value in Indian rupees |
-| distance_km | Delivery distance in kilometers |
-| prep_time_min | Restaurant food preparation time in minutes |
-| rider_load | Rider workload |
-| weather | Weather conditions during delivery |
-| payment_mode | Payment method used |
-| promo_used | Indicates whether a promotion was used |
-| delivery_time_min | Total delivery time in minutes |
-| cancelled | Indicates whether the order was cancelled |
-| refund_issued | Indicates whether a refund was issued |
+| Language | Python |
+| Data analysis | Pandas, NumPy |
+| Machine learning | Scikit-learn |
+| Deep learning | PyTorch |
+| Dashboard | Streamlit |
+| API | FastAPI |
+| API server | Uvicorn |
+| AI support | Groq |
+| Retrieval | ChromaDB |
+| Testing | Pytest, FastAPI TestClient |
+| Deployment | Docker |
+| Version control | Git and GitHub |
 
-### 2. Restaurants Dataset
+## Project Structure
 
-| Column | Description |
-|---|---|
-| restaurant_id | Unique restaurant identifier |
-| cuisine | Restaurant cuisine category |
-| rating | Restaurant rating |
-| avg_prep_min | Average food preparation time in minutes |
-| price_tier | Restaurant price category |
+```text
+zomato2/
+├── app/
+│   ├── main.py
+│   └── streamlit_app.py
+├── data/
+├── docs/
+│   ├── decisions.md
+│   ├── model_card_eta.md
+│   ├── model_card_cancel_risk.md
+│   └── verification_log.md
+├── mlops/
+│   ├── drift.py
+│   ├── monitoring.py
+│   └── pipeline_gates.py
+├── models/
+├── reports/
+├── src/
+│   └── dashboard/
+├── tests/
+│   ├── api_checks.py
+│   ├── drift_checks.py
+│   └── fairness_checks.py
+├── Dockerfile
+├── requirements.txt
+└── README.md
+```
 
-### 3. Customers Dataset
+## Capstone Parts
 
-| Column | Description |
-|---|---|
-| customer_id | Unique customer identifier |
-| city | Customer's registered city |
-| monthly_orders | Number of orders placed per month |
-| avg_order_value_inr | Average customer order value in INR |
-| promo_share | Share of orders using promotions |
-| late_night_share | Share of orders placed late at night |
+### Part A — Data Cleaning and Statistical Audit
 
-## Part A — Data Cleaning and Statistical Audit
+- Data inspection and cleaning.
+- Duplicate removal and data validation.
+- Missing value handling.
+- Training and testing split.
+- Outlier detection.
+- Statistical analysis and visualisation.
+- City and weather analysis.
 
-Part A includes:
+### Part B — Machine Learning
 
-1. Data inspection and cleaning.
-2. Duplicate removal and string standardization.
-3. Data type conversion.
-4. Removal of impossible values.
-5. Stratified 80/20 training and testing split.
-6. IQR-based outlier detection.
-7. Missing value imputation using training data statistics.
-8. Restaurant and customer data merging.
-9. City and weather analysis.
-10. NumPy and Pandas validation.
-11. Exploratory data analysis.
-12. Statistical hypothesis testing.
-13. 95% confidence interval calculation.
+- ETA prediction using Lasso regression.
+- Cancellation risk prediction using Logistic Regression.
+- Model evaluation using appropriate metrics.
+- Business-cost-based cancellation threshold selection.
 
-## Generated Files
+**Final model results:**
 
-- `data/train.csv` — Training dataset.
-- `data/test.csv` — Testing dataset.
-- `data/train_imputed.csv` — Imputed training dataset.
-- `data/test_imputed.csv` — Imputed testing dataset.
-- `data/train_merged.csv` — Merged training dataset.
-- `reports/partA_data_audit.md` — Data cleaning and statistical audit report.
-- `reports/city_weather_summary.csv` — City and weather summary.
-- `reports/city_delay_summary.csv` — City-wise delivery delay summary.
+| Metric | Result |
+|---|---:|
+| ETA MAE | 4.1466 minutes |
+| ETA RMSE | 5.5805 minutes |
+| ETA R² | 0.8568 |
+| Cancellation ROC-AUC | 0.7621 |
+| Cancellation PR-AUC | 0.2555 |
+| Selected cancellation threshold | 0.11 |
 
-## Reproducibility
+### Part C — Customer Intelligence
 
-Run Part A using:
+- K-Means customer segmentation.
+- PCA-based visualisation.
+- Isolation Forest anomaly detection.
+- Restaurant recommendation system.
+
+### Part D — AI Customer Support
+
+- Groq-powered chatbot.
+- ChromaDB FAQ retrieval.
+- SQLite order lookup.
+- Retrieval confidence checks.
+- Prompt injection and response guardrails.
+
+### Part E — Serving and Responsible AI
+
+- FastAPI endpoints.
+- Request validation.
+- Docker packaging.
+- Release gates.
+- Structured prediction logging.
+- API monitoring and latency measurement.
+- Statistical drift detection using KS and PSI.
+- City-level fairness evaluation.
+- Privacy classification.
+- ETA and cancellation model cards.
+- Human oversight policy.
+
+## Installation
+
+Clone the repository:
 
 ```bash
-python scripts/partA_clean_and_audit.py
+git clone https://github.com/mk9690803944-cpu/zomato2.git
+cd zomato2
 ```
+
+Create and activate a virtual environment:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Configure environment variables in a local `.env` file. Add the required Groq API key:
+
+```text
+GROQ_API_KEY=your_groq_api_key
+```
+
+Do not commit `.env` or expose API keys.
+
+## Run the Streamlit Dashboard
+
+```bash
+python -m streamlit run app/streamlit_app.py
+```
+
+Open the local URL displayed by Streamlit.
+
+## Run the FastAPI Application
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+API documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+Health check:
+
+```text
+http://localhost:8000/health
+```
+
+Available endpoints include:
+
+- `GET /`
+- `GET /health`
+- `GET /info`
+- `GET /metrics`
+- `POST /predict/eta`
+- `POST /predict/cancel-risk`
+- `POST /support/ask`
+
+## Run Verification Tests
+
+API checks:
+
+```bash
+python -m tests.api_checks
+```
+
+Drift checks:
+
+```bash
+python -m tests.drift_checks
+```
+
+Fairness checks:
+
+```bash
+python -m tests.fairness_checks
+```
+
+Release gates:
+
+```bash
+python -m mlops.pipeline_gates
+```
+
+## Docker Deployment
+
+Build the Docker image:
+
+```bash
+docker build -t zomato2-api .
+```
+
+Run the API container:
+
+```bash
+docker run -d --name zomato2-api --env-file .env -p 8001:8000 zomato2-api
+```
+
+Check container health:
+
+```bash
+curl http://localhost:8001/health
+```
+
+Open API documentation:
+
+```text
+http://localhost:8001/docs
+```
+
+## Monitoring and Responsible AI
+
+The project includes:
+
+- Prediction logs without raw customer identifiers.
+- Prediction latency monitoring.
+- P50, P95 and P99 latency metrics.
+- Numeric drift detection using KS and PSI.
+- Categorical weather drift detection.
+- City-level fairness analysis.
+- Human review for high cancellation-risk orders.
+- Model limitations and intended-use documentation.
+
+The cancellation model supports human decision-making. It must not automatically cancel or penalise customers.
+
+## Reports and Documentation
+
+Important project outputs are stored in:
+
+- `reports/` — Analysis, model evaluation, fairness and drift results.
+- `docs/` — Model cards, decisions and verification evidence.
+- `logs/` — Structured prediction logs.
+
+## Limitations
+
+- The datasets are demonstration datasets, not live Zomato production data.
+- Predictions depend on the quality and distribution of the training data.
+- Model performance may change under data drift.
+- Human review is required for consequential cancellation-risk decisions.
+- The dashboard is a local demonstration application.
+
+## Author and Repository
+
+GitHub repository:
+
+https://github.com/mk9690803944-cpu/zomato2
+
+**Zomato2 AI Food Delivery Platform — Capstone Project, Parts A–E.**
