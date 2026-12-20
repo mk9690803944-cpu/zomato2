@@ -52,3 +52,31 @@ Detailed performance by city, distance and other operational segments has not ye
 - Track input data drift.
 - Evaluate model performance using new labelled data.
 - Retrain only after validating data quality and model improvements.
+
+
+
+## Performance by Segment
+
+### By City
+
+| City | Orders | RMSE | MAE | R² |
+|---|---:|---:|---:|---:|
+| Bengaluru | 518 | 5.28 | 4.10 | 0.866 |
+| Delhi | 450 | 5.47 | 4.02 | 0.849 |
+| Hyderabad | 426 | 5.44 | 3.88 | 0.873 |
+| Mumbai | 525 | 5.42 | 4.08 | 0.860 |
+| Pune | 473 | 6.26 | 4.63 | 0.836 |
+
+### By Distance Band
+
+| Distance Band | Orders | RMSE | MAE |
+|---|---:|---:|---:|
+| Short | 540 | 4.18 | 3.37 |
+| Medium | 1,075 | 4.78 | 3.79 |
+| Long | 467 | 5.34 | 4.31 |
+| Very Long | 219 | 6.35 | 4.89 |
+| Missing Distance | 91 | 14.18 | 10.29 |
+
+### Segment-Level Limitations
+
+Prediction errors increase with delivery distance. Orders with missing distance have substantially higher errors. Distance information should be validated before using ETA predictions operationally. Performance should also be monitored across cities.
