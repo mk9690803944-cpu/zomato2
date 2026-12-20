@@ -64,5 +64,7 @@ INSTRUCTIONS:
         return response
 
     except Exception as e:
-        print(f"Chatbot error: {e}")
-        return "Sorry, I could not process your request. Please try again."
+        import traceback
+        print("CHATBOT ERROR:", repr(e))
+        traceback.print_exc()
+        return f"Chatbot error: {type(e).__name__}: {e}"
