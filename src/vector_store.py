@@ -3,6 +3,7 @@ from pathlib import Path
 
 import chromadb
 from sentence_transformers import SentenceTransformer
+from data.faq_data import FAQS
 
 
 # Project directories
@@ -23,7 +24,9 @@ client = chromadb.PersistentClient(
 # Create or load FAQ collection
 collection = client.get_or_create_collection(
     name="zomato_support_faq",
-    metadata={"description": "Zomato AI customer support knowledge base"}
+    metadata={
+        "description": "Zomato AI customer support knowledge base"
+    }
 )
 
 
@@ -41,11 +44,30 @@ def add_documents(documents, ids):
     )
 
 
+# Automatically populate FAQ collection if empty
+if collection.count() == 0:
 
+    documents = [
+        f"Question: {faq['question']}\nAnswer: {faq['answer']}"
+        for faq in FAQS
+    ]
+
+    ids = [
+        faq["id"]
+        for faq in FAQS
+    ]
+
+    add_documents(documents, ids)
 
 
 def search_documents(query, top_k=3, threshold=0.75):
     """Find relevant FAQ documents using a distance threshold."""
+
+    if collection.count() == 0:
+        return {
+            "documents": [[]],
+            "distances": [[]]
+        }
 
     query_embedding = embedding_model.encode(
         [query]
@@ -57,7 +79,10 @@ def search_documents(query, top_k=3, threshold=0.75):
     )
 
     if not results["distances"] or not results["distances"][0]:
-        return {"documents": [[]], "distances": [[]]}
+        return {
+            "documents": [[]],
+            "distances": [[]]
+        }
 
     filtered_documents = []
     filtered_distances = []
