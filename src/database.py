@@ -1,3 +1,4 @@
+
 import sqlite3
 from pathlib import Path
 
@@ -6,6 +7,7 @@ DB_PATH = PROJECT_ROOT / "data" / "orders.db"
 
 
 def get_connection():
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     return sqlite3.connect(DB_PATH)
 
 
@@ -24,6 +26,9 @@ def create_tables():
         """)
 
 
+# Automatically initialize the database when the module is imported
+create_tables()
+
+
 if __name__ == "__main__":
-    create_tables()
-    print("SQLite database and orders table created successfully.")
+    print("SQLite database and orders table initialized successfully.")
