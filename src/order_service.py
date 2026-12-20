@@ -1,7 +1,7 @@
-from src.database import get_connection
-
+from src.database import get_connection, create_tables
 
 def get_order_by_id(order_id: str):
+    create_tables()
     with get_connection() as conn:
         conn.row_factory = __import__("sqlite3").Row
 
